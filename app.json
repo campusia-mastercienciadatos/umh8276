@@ -1,0 +1,125 @@
+{
+ "codigo": "8276",
+ "version": "1.0.0",
+ "asignatura": {
+  "es": "Técnicas estadísticas para el aprendizaje II",
+  "en": "Statistical techniques for learning II",
+  "pt": "Técnicas estatísticas para a aprendizagem II"
+ },
+ "title": {
+  "es": "umh8276 · Técnicas estadísticas para el aprendizaje II",
+  "en": "umh8276 · Statistical techniques for learning II",
+  "pt": "umh8276 · Técnicas estatísticas para a aprendizagem II"
+ },
+ "eyebrow": {
+  "es": "UMH 8276 · Máster Universitario en Estadística Computacional y Ciencia de Datos para la Toma de Decisiones",
+  "en": "UMH 8276 · Master's Degree in Computational Statistics and Data Science for Decision Making",
+  "pt": "UMH 8276 · Mestrado Universitário em Estatística Computacional e Ciência de Dados para a Tomada de Decisões"
+ },
+ "h1": {
+  "es": "Aprender de ejemplos <em>sin memorizarlos</em>",
+  "en": "Learning from examples <em>without memorising them</em>",
+  "pt": "Aprender com exemplos <em>sem os memorizar</em>"
+ },
+ "lede": {
+  "es": "Ocho laboratorios de aprendizaje supervisado: añade variables a una regresión, mueve un umbral, pregunta a los vecinos, corta con un árbol, planta un bosque, ensancha un margen, entrena una red neurona a neurona y valida sin hacer trampas. Primero predices, luego lo compruebas y después practicas con retos corregidos por código. Funciona sin clave de IA.",
+  "en": "Eight supervised learning labs: add variables to a regression, move a threshold, ask the neighbours, cut with a tree, plant a forest, widen a margin, train a network neuron by neuron and validate without cheating. First you predict, then you check, and then you practise with challenges marked by code. Works without an AI key.",
+  "pt": "Oito laboratórios de aprendizagem supervisionada: acrescente variáveis a uma regressão, mova um limiar, pergunte aos vizinhos, corte com uma árvore, plante uma floresta, alargue uma margem, treine uma rede neurónio a neurónio e valide sem fazer batota. Primeiro prevê, depois comprova e a seguir pratica com desafios corrigidos por código. Funciona sem chave de IA."
+ },
+ "que": {
+  "es": "Ocho laboratorios interactivos de apoyo a Técnicas estadísticas para el aprendizaje II (UMH 8276): regresión, clasificación, redes neuronales y validación.",
+  "en": "Eight interactive labs supporting Statistical techniques for learning II (UMH 8276): regression, classification, neural networks and validation.",
+  "pt": "Oito laboratórios interativos de apoio a Técnicas estatísticas para a aprendizagem II (UMH 8276): regressão, classificação, redes neuronais e validação."
+ },
+ "modelo": {
+  "es": "Los algoritmos se ejecutan de verdad en el navegador, con datos simulados de una o dos variables.",
+  "en": "The algorithms really run in the browser, on simulated data with one or two variables.",
+  "pt": "Os algoritmos executam-se de verdade no navegador, com dados simulados de uma ou duas variáveis."
+ },
+ "tutor": "Pregunta siempre qué pasará con datos nuevos, no solo con los de entrenamiento.",
+ "desc": {
+  "es": "Regresión, vecinos, árboles, bosques, márgenes, redes neuronales y validación.",
+  "en": "Regression, neighbours, trees, forests, margins, neural networks and validation.",
+  "pt": "Regressão, vizinhos, árvores, florestas, margens, redes neuronais e validação."
+ },
+ "icono": "cpu",
+ "autores": [
+  {
+   "nombre": "Fernando",
+   "apellidos": "Borrás Rocher",
+   "afiliacion": "Universidad Miguel Hernández de Elche",
+   "orcid": "0000-0002-5519-4573"
+  },
+  {
+   "nombre": "Laura",
+   "apellidos": "Antón Sánchez",
+   "afiliacion": "Universidad Miguel Hernández de Elche",
+   "orcid": "0000-0002-5556-1759"
+  },
+  {
+   "nombre": "Magdalena",
+   "apellidos": "Pereda Vivo",
+   "afiliacion": "Universidad Miguel Hernández de Elche",
+   "orcid": ""
+  },
+  {
+   "nombre": "José Luis",
+   "apellidos": "Sainz-Pardo Auñón",
+   "afiliacion": "Universidad Miguel Hernández de Elche",
+   "orcid": "0000-0002-2663-9967"
+  }
+ ],
+ "guia": {
+  "ra_es": [
+   "El estudiantado entenderá los conceptos de clasificación supervisada y entrenamiento.",
+   "El estudiantado conocerá los fundamentos de la regresión lineal múltiple, así como su uso como técnica de predicción y su obtención mediante programas de ciencia de datos como Python o R.",
+   "El estudiantado conocerá los fundamentos de Regresión Logística.",
+   "El estudiantado conocerá la técnica de clasificación k-Nearest Neighbour aplicada con distintas normas y distancias.",
+   "El estudiantado modelizará técnicas de clasificación Support Vector Machine utilizando distintas distancias.",
+   "El estudiantado entenderá el concepto de árbol de decisión y conocerá distintas técnicas para su obtención",
+   "El estudiantado conocerá los fundamentos de Random Forest así como las técnicas para su obtención y su uso como herramienta predictiva.",
+   "El estudiantado manejará la formalización matemática de las redes neuronales artificiales.",
+   "El estudiantado será capaz de elegir el modelo neuronal más adecuado para cada clase de problema.",
+   "El estudiantado será capaz de construir una red neuronal entrenada a partir de un conjunto de datos.",
+   "El estudiantado manejará diferentes estrategias de validación de un modelo.",
+   "El estudiantado conocerá técnicas para prevenir e identificar el sobreajuste de datos."
+  ],
+  "ra_en": [
+   "Students will understand the concepts of supervised classification and training.",
+   "Students will learn the fundamentals of multiple linear regression, as well as its use as a prediction technique and its derivation through data science programs such as Python or R.",
+   "Students will know the fundamentals of Logistic Regression.",
+   "Students will know the k-Nearest Neighbor classification technique applied with different norms and distances.",
+   "Students will model Support Vector Machine classification techniques using different distances.",
+   "Students will understand the concept of decision tree and know different techniques to obtain it.",
+   "Students will know the fundamentals of Random Forest as well as the techniques for its obtaining and its use as a predictive tool.",
+   "Students will handle the mathematical formalization of artificial neural networks.",
+   "Students will be able to choose the most suitable neural model for each kind of problem.",
+   "Students will be able to build a trained neural network from a data set.",
+   "Students will handle different validation strategies of a model.",
+   "Students will learn techniques to prevent and identify data overfitting."
+  ],
+  "ud_es": [
+   "Introducción",
+   "Regresión Lineal",
+   "Regresión Logística",
+   "K-Nearest Neighbors (KNN)",
+   "Árboles de Decisión",
+   "Random Forest",
+   "Support Vector Machine (SVM)",
+   "Redes neuronales y Deep Learning",
+   "Métodos de Validación. Tratamiento del sobreajuste."
+  ],
+  "ud_en": [
+   "Introduction",
+   "Linear Regression",
+   "Logistic Regression",
+   "K-Nearest Neighbors (KNN)",
+   "Decision Trees",
+   "Random Forest",
+   "Support Vector Machine (SVM)",
+   "Neural Networks and Deep Learning",
+   "Validation Methods. Treatment of overfitting."
+  ],
+  "val": "25/06/2026"
+ }
+}

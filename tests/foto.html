@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}iframe{border:0;display:block}</style><iframe id="f"></iframe><script>
+const q = new URLSearchParams(location.search), f = document.getElementById('f'); f.style.width = (q.get('w') || 1240) + 'px'; f.style.height = innerHeight + 'px'; f.src = '../index.html?lang=' + (q.get('l') || 'es');
+f.onload = () => setTimeout(() => { const D = f.contentDocument, x = D.createElement('script'); x.textContent = `S=nuevoS();MISIONES.forEach(m=>{lab(m.id).fase=1;lab(m.id).pre={resp:0,ok:true,conf:2}});go(${+q.get('p')});` + (q.get('js') || ''); D.body.appendChild(x); }, 400);
+</script>

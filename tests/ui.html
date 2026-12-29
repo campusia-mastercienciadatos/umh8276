@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>Prueba de interfaz</title><pre id="r">…</pre><iframe id="f" style="width:1200px;height:900px;border:0"></iframe>
+<script>
+/* Recorre la app entera (3 idiomas, todos los laboratorios y fases, controles del simulador, simulacro y panel) y anota errores. Se sirve por http junto a index.html. */
+const f = document.getElementById('f'), R = [], fall = []; const ok = (c, m) => { if (!c) fall.push(m); };
+const zz = ms => new Promise(r => setTimeout(r, ms)); const malo = /undefined|NaN|\[object|\{\d\}|Infinity|&lt;\/?(b|small|i|em)&gt;/;
+async function abre(q, w = 1200) { f.style.width = w + 'px'; f.src = '../index.html' + q; await new Promise(r => f.onload = r); const W = f.contentWindow; W.addEventListener('error', e => fall.push('error: ' + e.message)); W.addEventListener('unhandledrejection', e => fall.push('promesa: ' + e.reason)); for (let i = 0; i < 200 && !W.APP_LISTA; i++) await fetch('ui.html?' + i, {cache: 'no-store'}).then(r => r.text()); /* espera real al arranque (IndexedDB no sigue el reloj virtual) */ await zz(250); if (!W.APP_LISTA) fall.push('la app no terminó de arrancar'); W.confirm = () => true; return W; }
+(async () => { try {
+  let W = await abre('?lang=es'); let D = W.document; const ev = s => { const x = D.createElement('script'); W.__e = 0; x.textContent = 'try{window.__r=(' + s + ')}catch(e){window.__e=e}'; D.body.appendChild(x); x.remove(); if (W.__e) throw W.__e; return W.__r; };   // la CSP de la app no permite eval
+  await new Promise(r => { const q = W.indexedDB.databases ? 0 : 0; r(); });
+  const labs = ev('MISIONES.map(m=>m.id)'), H0 = ev('H0'), HP = ev('HPROF');
+  ok(D.documentElement.lang === 'es', 'idioma por defecto'); 
+  ev('(S=nuevoS(),S.pid="p-prueba")');
+  for (const [i, id] of labs.entries()) {
+    ev(`go(${H0 + i})`); const s = D.getElementById('sim-' + id), r = D.getElementById('reto-' + id);
+    ok(s.querySelector('.fa-velo'), id + ': velo antes de predecir');
+    const ho = ev(`retoPre('${id}').tipo`); if (ho === 'num') { const x = D.getElementById('num-' + id); x.value = '1'; x.dispatchEvent(new W.Event('input', {bubbles: true})); } else r.querySelector('[data-r]').click();
+    r.querySelector('[data-conf="2"]').click(); r.querySelector('[data-act=predice]').click(); ok(ev(`lab('${id}').fase`) === 1, id + ': fase 1');
+    /* todos los controles, en sus extremos */
+    for (const k of [...s.querySelectorAll('input[type=range]')].map((_, j) => j)) for (const v of ['min', 'max', 'med']) { const x = s.querySelectorAll('input[type=range]')[k]; if (!x) continue; x.value = v === 'med' ? (+x.min + +x.max) / 2 : x[v]; x.dispatchEvent(new W.Event('input', {bubbles: true})); if (malo.test(s.textContent) || malo.test(s.innerHTML.replace(/<script.*/s, ''))) fall.push(`${id}: valor raro con ${x.dataset.k || x.id}=${x.value}: ` + ((s.innerHTML.match(/.{50}(undefined|NaN|\[object|Infinity).{20}/) || [''])[0])); }
+    const nb = () => [...s.querySelectorAll('button:not([disabled]),select')]; for (let j = 0; j < nb().length && j < 60; j++) { const b = nb()[j]; if (b.tagName === 'SELECT') { for (const o of [...b.options].map(o => o.value)) { const c = nb()[j]; c.value = o; c.dispatchEvent(new W.Event('change', {bubbles: true})); } } else b.click(); if (malo.test(s.innerHTML)) fall.push(`${id}: valor raro tras «${b.textContent.slice(0, 30)}»`); }
+    [...s.querySelectorAll('[data-p]')].slice(0, 6).forEach((_, j) => { const p = s.querySelectorAll('[data-p]')[j]; for (const key of ['Enter', 'ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) { const p2 = s.querySelectorAll('[data-p]')[j]; if (p2) p2.dispatchEvent(new W.KeyboardEvent('keydown', {key, bubbles: true})); if (malo.test(s.innerHTML)) fall.push(id + ': valor raro al mover el punto ' + j + ' con ' + key); } });
+    await zz(120); ok(!malo.test(s.innerHTML), id + ': valor raro tras los puntos'); ok(ev(`lab('${id}').exp`) > 0, id + ': no cuenta el experimento');
+    s.closest('.screen').querySelectorAll('use').forEach(u => ok(D.querySelector(u.getAttribute('href')), id + ': icono que no existe ' + u.getAttribute('href')));
+    r.querySelector('[data-act=comprobado]').click(); ok(ev(`lab('${id}').fase`) === 2, id + ': fase 2');
+    D.getElementById('expl-' + id).value = 'Una explicación de prueba con más de ocho palabras seguidas para poder pasar a la práctica'; r.querySelector('[data-act=aPractica]').click(); ok(ev(`lab('${id}').fase`) === 3, id + ': fase 3');
+    const n = ev(`PLANTILLAS['${id}'].length`);
+    for (let k = 0; k < n; k++) { D.getElementById('tutor-' + id).querySelector('[data-tut=pista]')?.click(); const c = ev(`lab('${id}').cur.reto`); if (c.tipo === 'num') { const x = D.getElementById('num-' + id); x.value = String(c.ok); x.dispatchEvent(new W.Event('input', {bubbles: true})); } else r.querySelector(`[data-r="${c.ok}"]`).click(); r.querySelector('[data-act=responde]').click(); ok(ev(`lab('${id}').cur.res.ok`), `${id}.${c.pl}: no acepta la correcta`); if (malo.test(r.innerHTML)) fall.push(`${id}.${c.pl}: texto raro`); r.querySelector('[data-act=siguiente]').click(); }
+    R.push(id + ' ok · desafíos conseguidos al azar ' + ev(`(lab('${id}').logros||[]).length`) + '/' + ev(`(SIM['${id}'].metas||[]).length`));
+  }
+  ev('go(2)'); D.querySelector('#examen [data-ex^=n]').click(); const N = ev('S.examen.it.length');
+  for (let k = 0; k < N; k++) { const c = ev('S.examen.it[S.examen.i].reto'); if (c.tipo === 'num') { const x = D.getElementById('xnum'); x.value = String(c.ok); x.dispatchEvent(new W.Event('input', {bubbles: true})); } else D.querySelector(`#examen [data-r="${c.ok}"]`).click(); D.querySelector('#examen [data-ex=next],#examen [data-ex=fin]').click(); }
+  ok(ev('S.examen.fin&&S.examen.it.every(x=>x.ok)'), 'simulacro: todo correcto'); ok(!malo.test(D.getElementById('examen').innerHTML), 'simulacro: texto raro');
+  /* todas las pantallas × idiomas × anchos: sin desbordes, sin textos raros y sin traducciones pendientes */
+  for (const w of [1200, 375]) { f.style.width = w + 'px'; await zz(80); for (const l of ['es', 'en', 'pt']) { const sel = D.getElementById('selLang'); sel.value = l; sel.dispatchEvent(new W.Event('change', {bubbles: true})); for (let i = 0; i <= HP; i++) { ev(`go(${i})`); const sc = D.querySelector('.screen.on'); if (malo.test(i === HP ? sc.innerText.replace(/\{\d\}/g, '') : sc.innerText)) fall.push(`${l} pantalla ${i}: ` + (sc.innerText.match(/.{30}(undefined|NaN|\[object|\{\d\}|Infinity).{20}/) || [''])[0]); const dw = D.documentElement; if (dw.scrollWidth > w + 1) { const c = [...sc.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > w + 1 && !e.closest('.fa-tw,pre,svg')).slice(0, 2).map(e => e.tagName + '.' + e.className); fall.push(`desborde ${l} ${w}px pantalla ${i}: ${dw.scrollWidth} ${c}`); } } } }
+  try { const x = ev('typeof i18nFaltan==="function"?i18nFaltan():[]'); ok(!x.length, 'traducciones pendientes: ' + JSON.stringify(x).slice(0, 300)); } catch (e) { fall.push('i18n ' + e.message); }
+  const es = D.getElementById('selLang'); es.value = 'en'; es.dispatchEvent(new W.Event('change', {bubbles: true})); for (const [i, id] of labs.entries()) { ev(`go(${H0 + i})`); const tx = D.getElementById('sim-' + id).innerText + D.getElementById('reto-' + id).innerText, m = tx.match(/.{0,25}\b(el|los|las|una|para|del|cuál|según)\b.{0,25}/i); if (m) fall.push('español en inglés ' + id + ': ' + m[0]); }
+  ev('entraDemo()'); await zz(200); ev('go(3)'); ok(!malo.test(D.querySelector('.screen.on').innerText), 'demo'); 
+} catch (e) { fall.push('EXCEPCIÓN ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+document.getElementById('r').textContent = 'RESULTADO ' + (fall.length ? 'FALLOS ' + fall.length + '\n' + [...new Set(fall)].slice(0, 25).join('\n') : 'TODO CORRECTO') + '\n' + R.join('\n') + '\nFIN'; })();
+</script>

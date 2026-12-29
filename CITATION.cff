@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "umh8276: interactive labs for Statistical techniques for learning II (UMH Master's Degree in Computational Statistics and Data Science for Decision Making)"
+version: "1.0.0"
+doi: "10.5281/zenodo.25769776"
+license: MIT
+url: "https://campusia-mastercienciadatos.github.io/umh8276/"
+repository-code: "https://github.com/campusia-mastercienciadatos/umh8276"
+authors:
+  - family-names: "Borrás Rocher"
+    given-names: "Fernando"
+    affiliation: "Universidad Miguel Hernández de Elche"
+    orcid: "https://orcid.org/0000-0002-5519-4573"
+  - family-names: "Antón Sánchez"
+    given-names: "Laura"
+    affiliation: "Universidad Miguel Hernández de Elche"
+    orcid: "https://orcid.org/0000-0002-5556-1759"
+  - family-names: "Pereda Vivo"
+    given-names: "Magdalena"
+    affiliation: "Universidad Miguel Hernández de Elche"
+  - family-names: "Sainz-Pardo Auñón"
+    given-names: "José Luis"
+    affiliation: "Universidad Miguel Hernández de Elche"
+    orcid: "https://orcid.org/0000-0002-2663-9967"
+keywords:
+  - supervised learning
+  - classification
+  - random forest
+  - support vector machine
+  - neural networks
+  - cross-validation
+  - virtual laboratory
+  - adaptive learning
+  - AI tutor
