@@ -166,6 +166,23 @@ function pintaRefs() { $('refs').innerHTML = REFS.map(r => `<li>${esc(r.txt)}${r
 /* barra inferior: en los laboratorios, «siguiente» vuelve a la ruta */
 $('navNext').onclick = () => { if (step === HPROF) return go(0); if (esHub(step)) return go(1); go(step === STEPS.length - 1 ? 0 : step + 1); };
 
+/* ── accesibilidad: lo que los simuladores pintan por su cuenta se completa aquí ── */
+function completaA11y(raiz = document) {
+  raiz.querySelectorAll('th:not([scope])').forEach(e => { e.scope = e.closest('thead') || e.parentElement.rowIndex === 0 ? 'col' : 'row'; });
+  raiz.querySelectorAll('[role=group]:not([aria-label]):not([aria-labelledby])').forEach(e => { let p = e.previousElementSibling; while (p && !p.matches('.help,h3,.fa-h')) p = p.previousElementSibling; const n = (p || e.closest('.card')?.querySelector('h3,.fa-h'))?.textContent.trim(); e.setAttribute('aria-label', n || q3('Opciones', 'Options', 'Opções')); });
+  raiz.querySelectorAll('.screen.on pre,.screen.on .fa-tw,.screen.on .fa-pre').forEach(e => { const s = e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1; if (s && !e.hasAttribute('tabindex')) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', e.closest('details')?.querySelector('summary')?.textContent.trim() || (e.matches('.fa-tw') ? q3('Tabla con desplazamiento', 'Scrollable table', 'Tabela com deslocamento') : q3('Texto con desplazamiento', 'Scrollable text', 'Texto com deslocamento'))); } else if (!s && e.getAttribute('role') === 'region') { ['tabindex', 'role', 'aria-label'].forEach(a => e.removeAttribute(a)); } });
+}
+const a11yYa = () => completaA11y();
+new MutationObserver(a11yYa).observe($('app'), {childList: true, subtree: true}); window.addEventListener('resize', a11yYa); document.addEventListener('toggle', a11yYa, true);
+/* título de la pantalla y foco al cambiar de pantalla, para que el lector anuncie dónde se está */
+function rotulos() { $('salta').textContent = q3('Saltar al contenido', 'Skip to content', 'Saltar para o conteúdo'); $('h1App').textContent = document.title; $('h1App').hidden = step === 0; $$('.sdot,.tb-btn').forEach(b => { b.title = b.querySelector('.lbl')?.textContent || ''; }); }
+window.addEventListener('langchange', rotulos);
+$('salta').onclick = e => { e.preventDefault(); $('app').focus(); $('app').scrollIntoView(); };
+go = (antes => i => { antes(i); rotulos(); completaA11y(); if (window.APP_LISTA) { const h = document.querySelector('.screen.on .sh h2, .screen.on .hero h1'); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); } } })(go);
+/* ventanas: el foco entra, no se escapa y vuelve a donde estaba */
+const a11yVuelve = {};
+$$('.modal').forEach(m => new MutationObserver(() => { const on = m.classList.contains('on'); if (on === !!a11yVuelve[m.id]) return; const resto = [...document.body.children].filter(e => !e.contains(m) && !e.matches('script,style,.toast,.modal')); if (on) { a11yVuelve[m.id] = document.activeElement || document.body; resto.forEach(e => { e.inert = true; }); (m.querySelector('input:not([type=hidden]),select,button') || m).focus(); } else { const v = a11yVuelve[m.id]; delete a11yVuelve[m.id]; if (!Object.keys(a11yVuelve).length) resto.forEach(e => { e.inert = false; }); if (v.isConnected) v.focus({preventScroll: true}); } }).observe(m, {attributes: true, attributeFilter: ['class']}));
+
 /* ── arranque: español por defecto, salvo que la persona haya elegido otro idioma o venga ?lang= ── */
 (async () => {
   try { const j = await kv('readonly', s => s.get('labs_custom')); if (j && !validaLabs(j).length) aplicaLabs(j); } catch {}

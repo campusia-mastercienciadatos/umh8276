@@ -88,7 +88,7 @@ function pintaFases(id) { const f = lab(id).fase; $('fases-' + id).innerHTML = F
 function pintaSim(id) {
   const box = $('sim-' + id), Lb = lab(id);
   SIM[id].pinta(box); pintaMetas(id);
-  box.classList.toggle('fa-bloq', Lb.fase === 0);
+  box.classList.toggle('fa-bloq', Lb.fase === 0); if (Lb.fase === 0) [...box.children].forEach(e => { e.inert = true; e.setAttribute('inert', ''); if (e.matches('svg')) e.querySelectorAll('[tabindex]').forEach(p => p.setAttribute('tabindex', '-1')); });
   if (Lb.fase === 0) { const v = document.createElement('div'); v.className = 'fa-velo'; v.innerHTML = `<p>${esc(t('Primero haz tu predicción: el simulador se abre después.'))}</p>`; box.appendChild(v); }
 }
 
@@ -375,7 +375,7 @@ const pts2 = (a, x, y, col, r = 4) => a.map(p => `<circle cx="${r1(x(p[0]))}" cy
 
 /* valores con tres cifras significativas y tabla sencilla (se repiten en varios simuladores) */
 const p3 = v => fmtN(+Number(v).toPrecision(3));
-const tabla = (cab, filas) => `<div class="fa-tw"><table><thead><tr>${cab.map(c => `<th>${mu(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const tabla = (cab, filas) => `<div class="fa-tw"><table><thead><tr>${cab.map(c => `<th scope="col">${mu(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const leyenda = items => `<p class="fa-leyenda">${items.map(([c, txt]) => `<span><i style="background:${c}"></i>${esc(txt)}</span>`).join('')}</p>`;
 const lx = v => Math.log10(v);
 

@@ -367,7 +367,7 @@ footer hr{border:0;border-top:1px solid var(--linea);margin:0 0 14px}
 /* selector de idioma (65-i18n) */
 .tb-lang{display:flex;align-items:center}.tb-sel{background:transparent;border:1px solid #3E5C7D;color:#C9D8E6;border-radius:9px;padding:6px 8px;font:600 13px var(--texto);cursor:pointer;max-width:120px}.tb-sel:hover{border-color:var(--brasa);color:#fff}.tb-sel:focus-visible{outline:2px solid var(--brasa);outline-offset:2px}.tb-sel option{color:#0F2237;background:#fff}
 /* ══ Estilos comunes de las apps CampusIA del Máster en Ciencia de Datos (se añaden a forja-base.css). ══ */
-:root{--tinta:#1B1D2A;--acero:#3A4256;--acero-claro:#7A8296;--gris:#454A5C;--papel:#F7F6F4;--linea:#DEDBD5;--linea-2:#EFEDE8;--brasa:#1F5673;--brasa-osc:#173F55;--brasa-suave:#E6F0F5;--aviso:#7A2E12;--peri:#FFC247}
+:root{--tinta:#1B1D2A;--acero:#3A4256;--acero-claro:#5F6679;--gris:#454A5C;--papel:#F7F6F4;--linea:#DEDBD5;--linea-2:#EFEDE8;--brasa:#1F5673;--brasa-osc:#173F55;--brasa-suave:#E6F0F5;--aviso:#7A2E12;--peri:#FFC247}
 .logo .anv{background:#A1222B}
 .hero{padding:44px 38px 30px;background:radial-gradient(120% 140% at 100% 0%,#3B3F58 0%,#1B1D2A 55%)}.hero h1{max-width:20ch}.hero h1 em{color:var(--peri)}.fa-inicio{margin:14px 0 0;font-size:14px;color:#D9DBE4}.fa-inicio:empty{display:none}.fa-inicio b{color:#fff}
 .eyebrow{color:#FFD98A}
@@ -461,6 +461,18 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
 .fa-sim pre.fa-cod{overflow:auto;background:#1B1D2A;color:#F1EFEA;border-radius:10px;padding:10px 12px;font:12.8px/1.55 var(--mono);margin:8px 0}.fa-sim pre.fa-cod .on{background:#5A4300;display:inline-block;width:100%}
 .logo em{color:#FFC247}.fa-sim .actions{margin:12px 0}.fa-sim .fa-ctl+.seg{margin-bottom:4px}
 .fa-sim .seg+.seg{margin-top:8px}.fa-sim .seg+svg,.fa-sim .seg+div{margin-top:10px}
+
+/* accesibilidad: el código en bloque hereda el color del bloque; zonas de pulsación de 24 px o más; enlace para saltar al contenido */
+pre code{background:none;padding:0;border-radius:0;color:inherit;font-size:inherit}
+.fa-link{min-height:24px;padding:2px 0;text-align:left}.fa-r summary{padding:6px 0}.fa-chk{min-height:28px}
+.zona h3{margin:0 0 6px;font-family:var(--display);font-size:18px}
+.topbar :focus-visible,.hero :focus-visible{outline-color:#FFC247}
+.sh h2:focus,.fa-h:focus,.hero h1:focus,main:focus{outline:none}
+.fa-salta{position:fixed;left:12px;top:-80px;z-index:90;background:#fff;color:#1B1D2A;font:700 15px var(--texto);padding:12px 18px;border-radius:0 0 12px 12px;box-shadow:var(--sombra)}.fa-salta:focus{top:0}
+/* etiquetas ocultas a la vista, pero no al lector de pantalla */
+.sdot,.tb-btn{position:relative}.sdot:not([data-state="now"]) .lbl{display:block!important;position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:900px){.tb-btn .lbl{display:block!important;position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}@media(max-width:720px){.sdot .lbl{display:block!important;position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* en el código, cada signo como se teclea (sin ligaduras) */
+pre,code,.fa-pre,.fa-cod{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 </style></head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -523,7 +535,8 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></symbol>
 <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
 </svg>
-<div class="topbar">
+<a class="fa-salta" id="salta" href="#app">Saltar al contenido</a>
+<div class="topbar" role="banner">
   <div class="tb-in">
     <button class="logo" id="goHome" type="button" aria-label="Inicio" data-i18n-attr="aria-label:Inicio"><span class="anv"><svg class="i"><use href="#i-shield"/></svg></span><span>umh<em>8276</em></span></button>
     <nav class="stepper" id="stepper" aria-label="Pasos" data-i18n-attr="aria-label:Pasos"></nav>
@@ -532,7 +545,8 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
   <div class="progress"><span id="progBar"></span></div>
 </div>
 
-<main id="app">
+<main id="app" tabindex="-1">
+<h1 class="sr-only" id="h1App" hidden></h1>
 <div class="fa-demo" id="demoBar" hidden role="status"><span data-i18n="u.demo">Estás viendo datos de demostración: nada de lo que hagas aquí se mezcla con tu progreso.</span> <button class="btn btn-sm btn-ghost" id="btnSalirDemo" type="button" data-i18n="Salir del ejemplo">Salir del ejemplo</button></div>
 
 <!-- 0 · INICIO -->
@@ -558,9 +572,9 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
   <h2 class="sec-title" data-i18n="s.ra">Resultados de aprendizaje de la guía</h2>
   <div class="card" id="inicioRA"></div>
   <h2 class="sec-title" data-i18n="Dónde va cada cosa">Dónde va cada cosa</h2>
-  <div class="zonas"><div class="zona l"><h4 data-i18n="Siempre en tu ordenador">Siempre en tu ordenador</h4><ul data-i18n="s.zl">
+  <div class="zonas"><div class="zona l"><h3 data-i18n="Siempre en tu ordenador">Siempre en tu ordenador</h3><ul data-i18n="s.zl">
 <li>Tus predicciones, respuestas, explicaciones y progreso, guardados en este navegador</li><li>Tu clave de IA</li><li>La corrección de todos los retos y los simuladores</li></ul></div>
-    <div class="zona n"><h4 data-i18n="Sale hacia tu proveedor de IA">Sale hacia tu proveedor de IA</h4><ul data-i18n="s.zn">
+    <div class="zona n"><h3 data-i18n="Sale hacia tu proveedor de IA">Sale hacia tu proveedor de IA</h3><ul data-i18n="s.zn">
 <li>Solo si usas el tutor de IA: el reto, su solución resuelta (para guiarte) y lo que le escribes, con los datos personales enmascarados</li><li>Antes del primer envío ves lo que sale</li></ul></div></div>
 </section>
 
@@ -2475,7 +2489,7 @@ function pintaFases(id) { const f = lab(id).fase; $('fases-' + id).innerHTML = F
 function pintaSim(id) {
   const box = $('sim-' + id), Lb = lab(id);
   SIM[id].pinta(box); pintaMetas(id);
-  box.classList.toggle('fa-bloq', Lb.fase === 0);
+  box.classList.toggle('fa-bloq', Lb.fase === 0); if (Lb.fase === 0) [...box.children].forEach(e => { e.inert = true; e.setAttribute('inert', ''); if (e.matches('svg')) e.querySelectorAll('[tabindex]').forEach(p => p.setAttribute('tabindex', '-1')); });
   if (Lb.fase === 0) { const v = document.createElement('div'); v.className = 'fa-velo'; v.innerHTML = `<p>${esc(t('Primero haz tu predicción: el simulador se abre después.'))}</p>`; box.appendChild(v); }
 }
 
@@ -2762,7 +2776,7 @@ const pts2 = (a, x, y, col, r = 4) => a.map(p => `<circle cx="${r1(x(p[0]))}" cy
 
 /* valores con tres cifras significativas y tabla sencilla (se repiten en varios simuladores) */
 const p3 = v => fmtN(+Number(v).toPrecision(3));
-const tabla = (cab, filas) => `<div class="fa-tw"><table><thead><tr>${cab.map(c => `<th>${mu(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const tabla = (cab, filas) => `<div class="fa-tw"><table><thead><tr>${cab.map(c => `<th scope="col">${mu(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const leyenda = items => `<p class="fa-leyenda">${items.map(([c, txt]) => `<span><i style="background:${c}"></i>${esc(txt)}</span>`).join('')}</p>`;
 const lx = v => Math.log10(v);
 
@@ -2834,9 +2848,9 @@ const n1 = v => fmtN(redondea(v, 1)), n2 = v => fmtN(redondea(v, 2)), n3 = v => 
 const PYc = c => bloqueCod(c), FON = ['#CFE0EA', '#F3D3C6'], COLC = [CL.vio, CL.rojo];
 /* fondo de clases y puntos; val devuelve entre 0 y 1; duda marca las celdas pálidas */
 const fondoC = (x, y, val, duda = null) => REJ.map(q => { const v = val(q), d = duda && duda(q); return `<rect x="${r1(x(q[0] - 5 / 26))}" y="${r1(y(q[1] + 5 / 26))}" width="${r1(x(10 / 26) - x(0) + 0.6)}" height="${r1(y(0) - y(10 / 26) + 0.6)}" fill="${FON[v > 0.5 ? 1 : 0]}" ${d ? 'opacity=".5"' : ''}/>`; }).join('');
-const puntosC = (x, y, T, marca = null) => T.map((p, i) => `<circle cx="${r1(x(p[0]))}" cy="${r1(y(p[1]))}" r="4.6" fill="${COLC[p[2]]}" stroke="${marca && marca(i) ? '#1B1D2A' : '#fff'}" stroke-width="${marca && marca(i) ? 2.6 : 1}"/>`).join('');
+const puntosC = (x, y, T, marca = null) => T.map((p, i) => `<${p[2] ? `rect x="${r1(x(p[0]) - 4.2)}" y="${r1(y(p[1]) - 4.2)}" width="8.4" height="8.4"` : `circle cx="${r1(x(p[0]))}" cy="${r1(y(p[1]))}" r="4.6"`} fill="${COLC[p[2]]}" stroke="${marca && marca(i) ? '#1B1D2A' : '#fff'}" stroke-width="${marca && marca(i) ? 2.6 : 1}"/>`).join('');
 const mapaC = (val, T, {titulo, extra = null, marca = null, duda = null}) => grafSVG({H: 380, xlo: 0, xhi: 10, ylo: 0, yhi: 10, nx: 5, ny: 5, xd: 0, yd: 0, xlab: q3('Variable 1', 'Variable 1', 'Variável 1'), ylab: q3('Variable 2', 'Variable 2', 'Variável 2'), titulo}, (x, y) => fondoC(x, y, val, duda) + (extra ? extra(x, y) : '') + puntosC(x, y, T, marca));
-const LEYC = () => leyenda([[COLC[0], q3('clase 0', 'class 0', 'classe 0')], [COLC[1], q3('clase 1', 'class 1', 'classe 1')]]);
+const LEYC = () => leyenda([[COLC[0], q3('clase 0 (círculos)', 'class 0 (circles)', 'classe 0 (círculos)')], [COLC[1], q3('clase 1 (cuadrados)', 'class 1 (squares)', 'classe 1 (quadrados)')]]);
 
 SIM.multi = {
   metas: [
@@ -2863,7 +2877,7 @@ SIM.logis = {
   pinta(box) {
     const Sm = defs(lab('logis').sim, {c: 7, s: 0.4, u: 0.5}), A = ajLog(EXAM), pm = perdida(EXAM, A.c, A.b);
     box.innerHTML = cabS('scale', 'Horas de estudio y aprobado de 90 personas', 'Study hours and passes of 90 people', 'Horas de estudo e aprovação de 90 pessoas') + `<div class="fa-ctl">${sl('logis', 'c', Sm.c, 0, 10, 0.1, q3('Horas con un 50 %', 'Hours at 50%', 'Horas com 50 %'))}${sl('logis', 's', Sm.s, 0.1, 3, 0.05, q3('Coeficiente de las horas', 'Coefficient of the hours', 'Coeficiente das horas'))}${sl('logis', 'u', Sm.u, 0.05, 0.95, 0.05, q3('Umbral para decir «aprueba»', 'Threshold to say “pass”', 'Limiar para dizer «passa»'))}</div><div id="loG"></div>`;
-    const calc = () => { ['c', 's', 'u'].forEach(k => salida('logis', k, Sm[k])); const f = x => sig(Sm.s * (x - Sm.c)), p = perdida(EXAM, Sm.c, Sm.s), q = clasif(EXAM, Sm.c, Sm.s, Sm.u), xu = Sm.c + Math.log(Sm.u / (1 - Sm.u)) / Sm.s, r = prng(4); $('loG').innerHTML = grafSVG({H: 280, xlo: 0, xhi: 10, ylo: -0.12, yhi: 1.12, nx: 5, ny: 1, xd: 0, yfmt: () => '', xlab: q3('Horas de estudio por semana', 'Study hours per week', 'Horas de estudo por semana'), ylab: q3('Probabilidad de aprobar', 'Probability of passing', 'Probabilidade de passar'), titulo: q3('Curva logística', 'Logistic curve', 'Curva logística')}, (x, y) => [0, 0.5, 1].map(v => `<line x1="${r1(x(0))}" x2="${r1(x(10))}" y1="${r1(y(v))}" y2="${r1(y(v))}" stroke="#D9D4CB"/>` + tx(x(0) - 6, y(v) + 4, n1(v), CL.gris, 'end', 500)).join('') + (xu > 0 && xu < 10 ? `<rect x="${r1(x(xu))}" y="${r1(y(1.12))}" width="${r1(x(10) - x(xu))}" height="${r1(y(-0.12) - y(1.12))}" fill="${CL.rojo}" opacity=".07"/><line x1="${r1(x(xu))}" x2="${r1(x(xu))}" y1="${r1(y(-0.12))}" y2="${r1(y(1.12))}" stroke="${CL.rojo}" stroke-dasharray="5 4" stroke-width="2"/>` : '') + EXAM.map(([h, v]) => { const bien = (h >= xu ? 1 : 0) === v; return `<circle cx="${r1(x(h))}" cy="${r1(y(v + (r() - 0.5) * 0.14))}" r="4" fill="${bien ? CL.verde : CL.naranja}" opacity=".75"/>`; }).join('') + camino(f, 0, 10, x, y, CL.vio, {w: 3.5})) + leyenda([[CL.verde, q3('acierta', 'right', 'acerta')], [CL.naranja, q3('se equivoca', 'wrong', 'engana-se')], [CL.rojo, q3('zona «aprueba»', '“pass” zone', 'zona «passa»')]]) + lectura([[q3('Pérdida (menos es mejor)', 'Loss (less is better)', 'Perda (menos é melhor)'), n3(p)], [q3('Cada hora multiplica la ventaja por', 'Each hour multiplies the odds by', 'Cada hora multiplica a vantagem por'), n2(Math.exp(Sm.s))], [q3('Aprobados detectados', 'Passes detected', 'Aprovações detetadas'), pc(q.sen)], [q3('Suspensos detectados', 'Fails detected', 'Reprovações detetadas'), pc(q.esp)]]) + PYc(`from sklearn.linear_model import LogisticRegression\nm = LogisticRegression(C=1e6).fit(X, y)       # sin penalización\nprint(m.intercept_, m.coef_)                   # tu curva: ${redondea(-Sm.s * Sm.c, 2)} y ${Sm.s}\np = m.predict_proba(X)[:, 1]\ndecision = p >= ${Sm.u}`); return {p, q}; };
+    const calc = () => { ['c', 's', 'u'].forEach(k => salida('logis', k, Sm[k])); const f = x => sig(Sm.s * (x - Sm.c)), p = perdida(EXAM, Sm.c, Sm.s), q = clasif(EXAM, Sm.c, Sm.s, Sm.u), xu = Sm.c + Math.log(Sm.u / (1 - Sm.u)) / Sm.s, r = prng(4); $('loG').innerHTML = grafSVG({H: 280, xlo: 0, xhi: 10, ylo: -0.12, yhi: 1.12, nx: 5, ny: 1, xd: 0, yfmt: () => '', xlab: q3('Horas de estudio por semana', 'Study hours per week', 'Horas de estudo por semana'), ylab: q3('Probabilidad de aprobar', 'Probability of passing', 'Probabilidade de passar'), titulo: q3('Curva logística', 'Logistic curve', 'Curva logística')}, (x, y) => [0, 0.5, 1].map(v => `<line x1="${r1(x(0))}" x2="${r1(x(10))}" y1="${r1(y(v))}" y2="${r1(y(v))}" stroke="#D9D4CB"/>` + tx(x(0) - 6, y(v) + 4, n1(v), CL.gris, 'end', 500)).join('') + (xu > 0 && xu < 10 ? `<rect x="${r1(x(xu))}" y="${r1(y(1.12))}" width="${r1(x(10) - x(xu))}" height="${r1(y(-0.12) - y(1.12))}" fill="${CL.rojo}" opacity=".07"/><line x1="${r1(x(xu))}" x2="${r1(x(xu))}" y1="${r1(y(-0.12))}" y2="${r1(y(1.12))}" stroke="${CL.rojo}" stroke-dasharray="5 4" stroke-width="2"/>` : '') + EXAM.map(([h, v]) => { const bien = (h >= xu ? 1 : 0) === v; return `<circle cx="${r1(x(h))}" cy="${r1(y(v + (r() - 0.5) * 0.14))}" r="4" ${bien ? `fill="${CL.verde}"` : `fill="#fff" stroke="${CL.naranja}" stroke-width="2.5"`} opacity=".85"/>`; }).join('') + camino(f, 0, 10, x, y, CL.vio, {w: 3.5})) + leyenda([[CL.verde, q3('acierta', 'right', 'acerta')], [CL.naranja, q3('se equivoca (hueco)', 'wrong (hollow)', 'engana-se (oco)')], [CL.rojo, q3('zona «aprueba»', '“pass” zone', 'zona «passa»')]]) + lectura([[q3('Pérdida (menos es mejor)', 'Loss (less is better)', 'Perda (menos é melhor)'), n3(p)], [q3('Cada hora multiplica la ventaja por', 'Each hour multiplies the odds by', 'Cada hora multiplica a vantagem por'), n2(Math.exp(Sm.s))], [q3('Aprobados detectados', 'Passes detected', 'Aprovações detetadas'), pc(q.sen)], [q3('Suspensos detectados', 'Fails detected', 'Reprovações detetadas'), pc(q.esp)]]) + PYc(`from sklearn.linear_model import LogisticRegression\nm = LogisticRegression(C=1e6).fit(X, y)       # sin penalización\nprint(m.intercept_, m.coef_)                   # tu curva: ${redondea(-Sm.s * Sm.c, 2)} y ${Sm.s}\np = m.predict_proba(X)[:, 1]\ndecision = p >= ${Sm.u}`); return {p, q}; };
     const mira = ({p, q}) => { if (p <= 1.02 * pm) logra('logis', 'ajuste'); if (q.sen >= 0.95 && q.esp >= 0.6) logra('logis', 'caza'); if (Math.exp(Sm.s) >= 1.95 && Math.exp(Sm.s) <= 2.05) logra('logis', 'doble'); };
     calc(); enlaza('logis', box, () => mira(calc()));
   }
@@ -2925,7 +2939,7 @@ SIM.margen = {
   pinta(box) {
     const Sm = defs(lab('margen').sim, {d: 'banda', n: 'lin', c: 1, g: -0.5}), D = SVD0[Sm.d];
     box.innerHTML = cabS('target', '60 casos de dos clases', '60 cases of two classes', '60 casos de duas classes') + segB('d', [['banda', q3('Dos nubes', 'Two clouds', 'Duas nuvens')], ['anillo', q3('Un anillo', 'A ring', 'Um anel')], ['lunas', q3('Dos lunas', 'Two moons', 'Duas luas')]], Sm.d) + '<p class="help">' + esc(q3('Núcleo', 'Kernel', 'Núcleo')) + '</p>' + segB('n', [['lin', q3('Lineal', 'Linear', 'Linear')], ['pol', q3('Cuadrático', 'Quadratic', 'Quadrático')], ['rbf', q3('Gaussiano', 'Gaussian', 'Gaussiano')]], Sm.n) + `<div class="fa-ctl">${sl('margen', 'c', Sm.c, -2, 2, 0.25, q3('Precio de cada fallo: C = 10 elevado a', 'Price of each violation: C = 10 to the power', 'Preço de cada falha: C = 10 elevado a'))}${Sm.n === 'rbf' ? sl('margen', 'g', Sm.g, -1.5, 1, 0.25, q3('Gamma = 10 elevado a', 'Gamma = 10 to the power', 'Gama = 10 elevado a')) : ''}</div><div id="maG"></div>`;
-    const calc = () => { salida('margen', 'c', Sm.c); if (Sm.n === 'rbf') salida('margen', 'g', Sm.g); const C0 = 10 ** Sm.c, g = 10 ** Sm.g, m = svm(D.tr, Sm.n, C0, g), S0 = new Set(m.SV), f = q => m.f(q) > 0 ? 1 : 0, tr = acierto(f, D.tr), te = acierto(f, D.te), V = REJ.map(m.f); let i = 0, j = 0; $('maG').innerHTML = mapaC(() => V[i++] > 0 ? 1 : 0, D.tr, {titulo: q3('Frontera de la SVM', 'SVM boundary', 'Fronteira da SVM'), marca: k => S0.has(k), duda: () => Math.abs(V[j++]) < 1}) + leyenda([[COLC[0], q3('clase 0', 'class 0', 'classe 0')], [COLC[1], q3('clase 1', 'class 1', 'classe 1')], ['#E3E3DF', q3('margen (zona pálida)', 'margin (pale area)', 'margem (zona pálida)')], ['#1B1D2A', q3('borde: vector de soporte', 'outline: support vector', 'contorno: vetor de suporte')]]) + lectura([[q3('Vectores de soporte', 'Support vectors', 'Vetores de suporte'), m.SV.length], [q3('Acierto al entrenar', 'Training accuracy', 'Acerto ao treinar'), pc(tr)], [q3('Acierto con 300 nuevos', 'Accuracy on 300 new cases', 'Acerto com 300 novos'), pc(te)]]) + PYc(`from sklearn.svm import SVC\nm = make_pipeline(StandardScaler(), SVC(kernel="${{lin: 'linear', pol: 'poly', rbf: 'rbf'}[Sm.n]}", C=${+C0.toPrecision(3)}${Sm.n === 'rbf' ? `, gamma=${+g.toPrecision(3)}` : Sm.n === 'pol' ? ', degree=2, coef0=1' : ''}))\nm.fit(X, y)\nprint(m[-1].n_support_, m.score(X_prueba, y_prueba))`); return {n: m.SV.length, tr, te}; };
+    const calc = () => { salida('margen', 'c', Sm.c); if (Sm.n === 'rbf') salida('margen', 'g', Sm.g); const C0 = 10 ** Sm.c, g = 10 ** Sm.g, m = svm(D.tr, Sm.n, C0, g), S0 = new Set(m.SV), f = q => m.f(q) > 0 ? 1 : 0, tr = acierto(f, D.tr), te = acierto(f, D.te), V = REJ.map(m.f); let i = 0, j = 0; $('maG').innerHTML = mapaC(() => V[i++] > 0 ? 1 : 0, D.tr, {titulo: q3('Frontera de la SVM', 'SVM boundary', 'Fronteira da SVM'), marca: k => S0.has(k), duda: () => Math.abs(V[j++]) < 1}) + leyenda([[COLC[0], q3('clase 0 (círculos)', 'class 0 (circles)', 'classe 0 (círculos)')], [COLC[1], q3('clase 1 (cuadrados)', 'class 1 (squares)', 'classe 1 (quadrados)')], ['#E3E3DF', q3('margen (zona pálida)', 'margin (pale area)', 'margem (zona pálida)')], ['#1B1D2A', q3('borde: vector de soporte', 'outline: support vector', 'contorno: vetor de suporte')]]) + lectura([[q3('Vectores de soporte', 'Support vectors', 'Vetores de suporte'), m.SV.length], [q3('Acierto al entrenar', 'Training accuracy', 'Acerto ao treinar'), pc(tr)], [q3('Acierto con 300 nuevos', 'Accuracy on 300 new cases', 'Acerto com 300 novos'), pc(te)]]) + PYc(`from sklearn.svm import SVC\nm = make_pipeline(StandardScaler(), SVC(kernel="${{lin: 'linear', pol: 'poly', rbf: 'rbf'}[Sm.n]}", C=${+C0.toPrecision(3)}${Sm.n === 'rbf' ? `, gamma=${+g.toPrecision(3)}` : Sm.n === 'pol' ? ', degree=2, coef0=1' : ''}))\nm.fit(X, y)\nprint(m[-1].n_support_, m.score(X_prueba, y_prueba))`); return {n: m.SV.length, tr, te}; };
     const mira = r => { if (Sm.d === 'anillo' && r.te >= 0.98) logra('margen', 'curva'); if (Sm.d === 'banda' && Sm.n === 'lin' && r.n >= 25) logra('margen', 'ancho'); if (r.tr >= 0.95 && r.tr - r.te >= 0.12) logra('margen', 'sobre'); };
     const r0 = calc(); if (Sm.toc) mira(r0); enlaza('margen', box, () => { Sm.toc = 1; mira(calc()); }, () => { Sm.toc = 1; pintaSim('margen'); });
   }
@@ -3130,6 +3144,23 @@ function pintaRefs() { $('refs').innerHTML = REFS.map(r => `<li>${esc(r.txt)}${r
 
 /* barra inferior: en los laboratorios, «siguiente» vuelve a la ruta */
 $('navNext').onclick = () => { if (step === HPROF) return go(0); if (esHub(step)) return go(1); go(step === STEPS.length - 1 ? 0 : step + 1); };
+
+/* ── accesibilidad: lo que los simuladores pintan por su cuenta se completa aquí ── */
+function completaA11y(raiz = document) {
+  raiz.querySelectorAll('th:not([scope])').forEach(e => { e.scope = e.closest('thead') || e.parentElement.rowIndex === 0 ? 'col' : 'row'; });
+  raiz.querySelectorAll('[role=group]:not([aria-label]):not([aria-labelledby])').forEach(e => { let p = e.previousElementSibling; while (p && !p.matches('.help,h3,.fa-h')) p = p.previousElementSibling; const n = (p || e.closest('.card')?.querySelector('h3,.fa-h'))?.textContent.trim(); e.setAttribute('aria-label', n || q3('Opciones', 'Options', 'Opções')); });
+  raiz.querySelectorAll('.screen.on pre,.screen.on .fa-tw,.screen.on .fa-pre').forEach(e => { const s = e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1; if (s && !e.hasAttribute('tabindex')) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', e.closest('details')?.querySelector('summary')?.textContent.trim() || (e.matches('.fa-tw') ? q3('Tabla con desplazamiento', 'Scrollable table', 'Tabela com deslocamento') : q3('Texto con desplazamiento', 'Scrollable text', 'Texto com deslocamento'))); } else if (!s && e.getAttribute('role') === 'region') { ['tabindex', 'role', 'aria-label'].forEach(a => e.removeAttribute(a)); } });
+}
+const a11yYa = () => completaA11y();
+new MutationObserver(a11yYa).observe($('app'), {childList: true, subtree: true}); window.addEventListener('resize', a11yYa); document.addEventListener('toggle', a11yYa, true);
+/* título de la pantalla y foco al cambiar de pantalla, para que el lector anuncie dónde se está */
+function rotulos() { $('salta').textContent = q3('Saltar al contenido', 'Skip to content', 'Saltar para o conteúdo'); $('h1App').textContent = document.title; $('h1App').hidden = step === 0; $$('.sdot,.tb-btn').forEach(b => { b.title = b.querySelector('.lbl')?.textContent || ''; }); }
+window.addEventListener('langchange', rotulos);
+$('salta').onclick = e => { e.preventDefault(); $('app').focus(); $('app').scrollIntoView(); };
+go = (antes => i => { antes(i); rotulos(); completaA11y(); if (window.APP_LISTA) { const h = document.querySelector('.screen.on .sh h2, .screen.on .hero h1'); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); } } })(go);
+/* ventanas: el foco entra, no se escapa y vuelve a donde estaba */
+const a11yVuelve = {};
+$$('.modal').forEach(m => new MutationObserver(() => { const on = m.classList.contains('on'); if (on === !!a11yVuelve[m.id]) return; const resto = [...document.body.children].filter(e => !e.contains(m) && !e.matches('script,style,.toast,.modal')); if (on) { a11yVuelve[m.id] = document.activeElement || document.body; resto.forEach(e => { e.inert = true; }); (m.querySelector('input:not([type=hidden]),select,button') || m).focus(); } else { const v = a11yVuelve[m.id]; delete a11yVuelve[m.id]; if (!Object.keys(a11yVuelve).length) resto.forEach(e => { e.inert = false; }); if (v.isConnected) v.focus({preventScroll: true}); } }).observe(m, {attributes: true, attributeFilter: ['class']}));
 
 /* ── arranque: español por defecto, salvo que la persona haya elegido otro idioma o venga ?lang= ── */
 (async () => {

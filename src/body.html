@@ -1,4 +1,5 @@
-<div class="topbar">
+<a class="fa-salta" id="salta" href="#app">Saltar al contenido</a>
+<div class="topbar" role="banner">
   <div class="tb-in">
     <button class="logo" id="goHome" type="button" aria-label="Inicio" data-i18n-attr="aria-label:Inicio"><span class="anv"><svg class="i"><use href="#i-shield"/></svg></span><span>umh<em>{{codigo}}</em></span></button>
     <nav class="stepper" id="stepper" aria-label="Pasos" data-i18n-attr="aria-label:Pasos"></nav>
@@ -7,7 +8,8 @@
   <div class="progress"><span id="progBar"></span></div>
 </div>
 
-<main id="app">
+<main id="app" tabindex="-1">
+<h1 class="sr-only" id="h1App" hidden></h1>
 <div class="fa-demo" id="demoBar" hidden role="status"><span data-i18n="u.demo">Estás viendo datos de demostración: nada de lo que hagas aquí se mezcla con tu progreso.</span> <button class="btn btn-sm btn-ghost" id="btnSalirDemo" type="button" data-i18n="Salir del ejemplo">Salir del ejemplo</button></div>
 
 <!-- 0 · INICIO -->
@@ -33,9 +35,9 @@
   <h2 class="sec-title" data-i18n="s.ra">Resultados de aprendizaje de la guía</h2>
   <div class="card" id="inicioRA"></div>
   <h2 class="sec-title" data-i18n="Dónde va cada cosa">Dónde va cada cosa</h2>
-  <div class="zonas"><div class="zona l"><h4 data-i18n="Siempre en tu ordenador">Siempre en tu ordenador</h4><ul data-i18n="s.zl">
+  <div class="zonas"><div class="zona l"><h3 data-i18n="Siempre en tu ordenador">Siempre en tu ordenador</h3><ul data-i18n="s.zl">
 <li>Tus predicciones, respuestas, explicaciones y progreso, guardados en este navegador</li><li>Tu clave de IA</li><li>La corrección de todos los retos y los simuladores</li></ul></div>
-    <div class="zona n"><h4 data-i18n="Sale hacia tu proveedor de IA">Sale hacia tu proveedor de IA</h4><ul data-i18n="s.zn">
+    <div class="zona n"><h3 data-i18n="Sale hacia tu proveedor de IA">Sale hacia tu proveedor de IA</h3><ul data-i18n="s.zn">
 <li>Solo si usas el tutor de IA: el reto, su solución resuelta (para guiarte) y lo que le escribes, con los datos personales enmascarados</li><li>Antes del primer envío ves lo que sale</li></ul></div></div>
 </section>
 

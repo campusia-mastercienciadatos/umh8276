@@ -1,5 +1,5 @@
 /* ══ Estilos comunes de las apps CampusIA del Máster en Ciencia de Datos (se añaden a forja-base.css). ══ */
-:root{--tinta:#1B1D2A;--acero:#3A4256;--acero-claro:#7A8296;--gris:#454A5C;--papel:#F7F6F4;--linea:#DEDBD5;--linea-2:#EFEDE8;--brasa:#1F5673;--brasa-osc:#173F55;--brasa-suave:#E6F0F5;--aviso:#7A2E12;--peri:#FFC247}
+:root{--tinta:#1B1D2A;--acero:#3A4256;--acero-claro:#5F6679;--gris:#454A5C;--papel:#F7F6F4;--linea:#DEDBD5;--linea-2:#EFEDE8;--brasa:#1F5673;--brasa-osc:#173F55;--brasa-suave:#E6F0F5;--aviso:#7A2E12;--peri:#FFC247}
 .logo .anv{background:#A1222B}
 .hero{padding:44px 38px 30px;background:radial-gradient(120% 140% at 100% 0%,#3B3F58 0%,#1B1D2A 55%)}.hero h1{max-width:20ch}.hero h1 em{color:var(--peri)}.fa-inicio{margin:14px 0 0;font-size:14px;color:#D9DBE4}.fa-inicio:empty{display:none}.fa-inicio b{color:#fff}
 .eyebrow{color:#FFD98A}
@@ -93,3 +93,15 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
 .fa-sim pre.fa-cod{overflow:auto;background:#1B1D2A;color:#F1EFEA;border-radius:10px;padding:10px 12px;font:12.8px/1.55 var(--mono);margin:8px 0}.fa-sim pre.fa-cod .on{background:#5A4300;display:inline-block;width:100%}
 .logo em{color:#FFC247}.fa-sim .actions{margin:12px 0}.fa-sim .fa-ctl+.seg{margin-bottom:4px}
 .fa-sim .seg+.seg{margin-top:8px}.fa-sim .seg+svg,.fa-sim .seg+div{margin-top:10px}
+
+/* accesibilidad: el código en bloque hereda el color del bloque; zonas de pulsación de 24 px o más; enlace para saltar al contenido */
+pre code{background:none;padding:0;border-radius:0;color:inherit;font-size:inherit}
+.fa-link{min-height:24px;padding:2px 0;text-align:left}.fa-r summary{padding:6px 0}.fa-chk{min-height:28px}
+.zona h3{margin:0 0 6px;font-family:var(--display);font-size:18px}
+.topbar :focus-visible,.hero :focus-visible{outline-color:#FFC247}
+.sh h2:focus,.fa-h:focus,.hero h1:focus,main:focus{outline:none}
+.fa-salta{position:fixed;left:12px;top:-80px;z-index:90;background:#fff;color:#1B1D2A;font:700 15px var(--texto);padding:12px 18px;border-radius:0 0 12px 12px;box-shadow:var(--sombra)}.fa-salta:focus{top:0}
+/* etiquetas ocultas a la vista, pero no al lector de pantalla */
+.sdot,.tb-btn{position:relative}.sdot:not([data-state="now"]) .lbl{display:block!important;position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:900px){.tb-btn .lbl{display:block!important;position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}@media(max-width:720px){.sdot .lbl{display:block!important;position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* en el código, cada signo como se teclea (sin ligaduras) */
+pre,code,.fa-pre,.fa-cod{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
